@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ Girişi</title>
+    <link rel="stylesheet" href="admin.css"> <style>
+        /* Sadece DJ girişine özel küçük stil ayarlaması */
+        #dj-login-container {
+            max-width: 400px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="dj-login-container">
+        <h1>DJ Girişi</h1>
+        <input type="text" id="dj-username" placeholder="Kullanıcı Adı">
+        <input type="password" id="dj-password" placeholder="Parola">
+        <button id="dj-login-button">Giriş Yap</button>
+        <p id="dj-login-message" class="message"></p>
+        <p><a href="/">Ana Sayfa</a></p>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="dj-login.js"></script>
+</body>
+</html>

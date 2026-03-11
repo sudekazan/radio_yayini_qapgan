@@ -1,0 +1,208 @@
+/* Ana radyo sayfası için CSS */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: #fff;
+    min-height: 100vh;
+    color: #222;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    text-shadow: none;
+    color: #333;
+}
+
+.current-song {
+    text-align: center;
+    margin: 30px 0;
+    padding: 20px;
+    background: #f7f7f7;
+    border-radius: 8px;
+}
+
+#song-title {
+    font-size: 1.8em;
+    margin: 10px 0;
+    color: #2d4a8a;
+    text-shadow: none;
+}
+
+/* Player Controls */
+#player-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+#player-controls button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 25px;
+    background: #2d4a8a;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#player-controls button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+#volume-control {
+    background: #f7f7f7;
+    border-radius: 10px;
+    height: 8px;
+    outline: none;
+}
+
+#volume-control::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #2d4a8a;
+    cursor: pointer;
+}
+
+/* Progress Bar */
+#progress-bar {
+    width: 100%;
+    height: 8px;
+    border-radius: 10px;
+    background: #f7f7f7;
+    outline: none;
+    margin: 10px 0;
+}
+
+#progress-bar::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #2d4a8a;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+#time-display {
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* Channel Status */
+.channel-status-overview {
+    margin: 30px 0;
+    padding: 20px;
+    background: #f7f7f7;
+    border-radius: 10px;
+}
+
+.channel-status-overview h3 {
+    margin-top: 0;
+    color: #2d4a8a;
+}
+
+#channel-statuses p {
+    margin: 5px 0;
+    padding: 5px;
+    background: #f7f7f7;
+    border-radius: 5px;
+}
+
+/* Channel Selector */
+#channels-container {
+    margin: 20px 0;
+    text-align: center;
+}
+
+#channels-container label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #2d4a8a;
+}
+
+#channel-selector {
+    padding: 10px;
+    border: none;
+    border-radius: 25px;
+    background: #f7f7f7;
+    color: #333;
+    font-size: 16px;
+    cursor: pointer;
+    outline: none;
+}
+
+#channel-selector option {
+    background: #f7f7f7;
+    color: #333;
+}
+
+/* Status Message */
+#status-message {
+    text-align: center;
+    margin: 20px 0;
+    padding: 10px;
+    background: #f7f7f7;
+    border-radius: 5px;
+    font-style: italic;
+    color: #666;
+}
+
+/* Links */
+a {
+    color: #2d4a8a;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #4a69bd;
+    text-decoration: underline;
+}
+
+/* Audio Player */
+#audio-player {
+    display: none; /* Gizli tutuyoruz çünkü kendi kontrollerimizi kullanıyoruz */
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+        margin: 10px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    #player-controls {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    #player-controls button {
+        width: 100%;
+        max-width: 200px;
+    }
+}

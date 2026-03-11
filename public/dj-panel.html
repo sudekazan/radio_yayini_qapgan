@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ Paneli</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="dj-panel.css">
+</head>
+<body>
+    <div class="container" id="dj-panel-container" style="display: none;">
+        <h1 id="dj-panel-title">DJ Paneli</h1>
+
+        <div class="dj-layout">
+            <!-- Sol Panel - DJ Kontrolleri -->
+            <div class="dj-left-panel">
+                <div class="radio-status">
+                    <h3>Kendi Kanalım</h3>
+                    <div class="channel-controls">
+                        <h4>Kanal Kontrolleri</h4>
+                        <p>Şu an çalan: <span id="dj-current-song">Yükleniyor...</span></p>
+                        <div class="control-buttons">
+                            <button id="play-pause-dj">⏸️ Duraklat</button>
+                            <button id="skip-dj-button">⏭️ Şarkıyı Atla</button>
+                        </div>
+                        <div class="progress-section">
+                            <input type="range" id="dj-progress" min="0" max="100" value="0" style="width: 100%; margin: 10px 0;">
+                            <div id="dj-time-display">00:00 / 00:00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ Panel - Radyo Dinleme -->
+            <div class="dj-right-panel">
+                <div class="radio-player-container">
+                    <h3>🎧 Radyo Dinleme</h3>
+                    <div class="radio-player">
+                        <div class="current-channel-info">
+                            <h4>Kendi Yayınım</h4>
+                            <p class="current-song-display">Şarkı: <span id="dj-current-song-display">Yükleniyor...</span></p>
+                        </div>
+                        
+                        <div class="radio-controls">
+                            <div class="volume-controls">
+                                <label>Şarkı Sesi: <span id="dj-volume-display">100%</span></label>
+                                <input type="range" id="dj-volume-slider" min="0" max="100" value="100">
+                            </div>
+                            
+                            <div class="microphone-controls">
+                                <label>Mikrofon: <span id="dj-mic-status">Kapalı</span></label>
+                                <button id="dj-mic-toggle-btn" class="mic-btn">🎤 Mikrofonu Aç</button>
+                                <div class="mic-volume-control">
+                                    <label>Mikrofon Sesi: <span id="dj-mic-volume-display">50%</span></label>
+                                    <input type="range" id="dj-mic-volume-slider" min="0" max="100" value="50">
+                                </div>
+                                <div class="music-volume-control">
+                                    <label>Konuşma Sırasında Şarkı Sesi: <span id="dj-talk-music-volume-display">30%</span></label>
+                                    <input type="range" id="dj-talk-music-volume-slider" min="0" max="100" value="30">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="radio-progress">
+                            <div class="progress-bar">
+                                <input type="range" id="dj-progress-bar" min="0" max="100" value="0">
+                            </div>
+                            <div class="time-display">
+                                <span id="dj-current-time">00:00</span> / <span id="dj-total-time">00:00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="radio-status-indicator">
+                            <div id="dj-status-indicator" class="status-indicator">
+                                <span class="status-dot"></span>
+                                <span class="status-text">Bağlantı bekleniyor...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="music-management">
+            <h2>🎵 Müzik Yönetimi</h2>
+            <div class="upload-section">
+                <h3>Müzik Dosyası Yükle</h3>
+                <div class="upload-form">
+                    <input type="file" id="dj-music-file" accept=".mp3,.wav,.ogg,.m4a" multiple>
+                    <button id="dj-upload-button">📁 Dosyaları Yükle</button>
+                </div>
+                <p id="dj-upload-message" class="message"></p>
+            </div>
+            
+            <div class="music-library">
+                <h3>📚 Müzik Kütüphanesi</h3>
+                <div class="library-content">
+                    <div id="dj-library" class="library-tab active">
+                        <h4>Mevcut Şarkılar</h4>
+                        <ul id="dj-songs-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ses Efektleri Bölümü -->
+        <div class="sound-effects-section">
+            <h3>🎵 Ses Efektleri</h3>
+            <div class="sound-effects-grid">
+                <button class="sound-effect-btn" data-effect="applause">
+                    👏 Alkış
+                </button>
+                <button class="sound-effect-btn" data-effect="drumroll">
+                    🥁 Drum Roll
+                </button>
+                <button class="sound-effect-btn" data-effect="bell">
+                    🔔 Zil
+                </button>
+                <button class="sound-effect-btn" data-effect="whistle">
+                    📢 Düdük
+                </button>
+                <button class="sound-effect-btn" data-effect="airhorn">
+                    🚗 Korna
+                </button>
+            </div>
+            <div class="sound-effects-info">
+                <p>💡 Ses efektleri tüm dinleyicilere gönderilir</p>
+                <p>🎚️ Ses seviyesi: %30 (şarkı ile karışmaz)</p>
+            </div>
+        </div>
+
+        <div class="song-lists">
+            <div class="available-songs">
+                <h3>Mevcut Şarkılar</h3>
+                <div class="search-container">
+                    <input type="text" id="available-songs-search-dj" placeholder="🔍 Şarkı ara..." class="search-input">
+                </div>
+                <ul id="available-songs-list-dj" class="draggable-list">
+                    <li>Yükleniyor...</li>
+                </ul>
+            </div>
+            <div class="current-playlist">
+                <h3>Kendi Çalma Listem</h3>
+                <div class="search-container">
+                    <input type="text" id="playlist-search-dj" placeholder="🔍 Çalma listesinde ara..." class="search-input">
+                </div>
+                <ul id="current-dj-playlist-list" class="draggable-list sortable">
+                    <li>Çalma listesi boş.</li>
+                </ul>
+                <button id="clear-dj-playlist-button">Listeyi Temizle</button>
+                <button id="save-dj-playlist-button" style="display: none;">Güncelle</button>
+            </div>
+        </div>
+        <p><a href="/">Ana Sayfa</a> | <a href="#" id="dj-logout-button">Çıkış Yap</a></p>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="dj-panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<icecast>
+    <location>Radio Yayını</location>
+    <admin>admin@localhost</admin>
+    
+    <!-- Ana sunucu ayarları -->
+    <limits>
+        <clients>100</clients>
+        <sources>2</sources>
+        <queue-size>524288</queue-size>
+        <client-timeout>30</client-timeout>
+        <header-timeout>15</header-timeout>
+        <source-timeout>10</source-timeout>
+        <burst-size>65535</burst-size>
+    </limits>
+    
+    <!-- Ağ ayarları -->
+    <listen-socket>
+        <port>8000</port>
+    </listen-socket>
+    
+    <!-- Ana kanal -->
+    <mount type="normal">
+        <mount-name>/radio</mount-name>
+        <username>source</username>
+        <password>hackme</password>
+        <max-listeners>50</max-listeners>
+        <dump-file>/tmp/dump-radio</dump-file>
+        <burst-size>65536</burst-size>
+        <fallback-mount>/silence</fallback-mount>
+        <fallback-override>1</fallback-override>
+        <fallback-when-full>1</fallback-when-full>
+        <intro>/intro.ogg</intro>
+        <hidden>0</hidden>
+        <public>1</public>
+        <stream-name>Radio Yayını</stream-name>
+        <stream-description>Web Radio Stream</stream-description>
+        <stream-url>http://localhost:3000</stream-url>
+        <genre>Pop</genre>
+        <bitrate>128</bitrate>
+        <type>audio/mpeg</type>
+        <subtype>mp3</subtype>
+    </mount>
+    
+    <!-- DJ kanalı -->
+    <mount type="normal">
+        <mount-name>/dj</mount-name>
+        <username>source</username>
+        <password>hackme</password>
+        <max-listeners>50</max-listeners>
+        <dump-file>/tmp/dump-dj</dump-file>
+        <burst-size>65536</burst-size>
+        <fallback-mount>/silence</fallback-mount>
+        <fallback-override>1</fallback-override>
+        <fallback-when-full>1</fallback-when-full>
+        <intro>/intro.ogg</intro>
+        <hidden>0</hidden>
+        <public>1</public>
+        <stream-name>DJ Kanalı</stream-name>
+        <stream-description>DJ Radio Stream</stream-description>
+        <stream-url>http://localhost:3000</stream-url>
+        <genre>Pop</genre>
+        <bitrate>128</bitrate>
+        <type>audio/mpeg</type>
+        <subtype>mp3</subtype>
+    </mount>
+    
+    <!-- Sessizlik dosyası -->
+    <mount type="default">
+        <mount-name>/silence</mount-name>
+        <max-listeners>1</max-listeners>
+        <burst-size>65536</burst-size>
+        <stream-name>Silence</stream-name>
+        <stream-description>Silence</stream-description>
+        <hidden>1</hidden>
+        <public>0</public>
+    </mount>
+    
+    <!-- HTTP ayarları -->
+    <http-headers>
+        <header name="Access-Control-Allow-Origin" value="*" />
+    </http-headers>
+</icecast> 

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radyo Uygulaması</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Benim Radyom</h1>
+
+        <div id="channels-container">
+            <p>Şu anki Kanal: <span id="current-channel-name">Yükleniyor...</span></p>
+        </div>
+
+        <div class="current-song">
+            <p>Şu an çalan:</p>
+            <h2 id="song-title">Yükleniyor...</h2>
+            <div id="audio-controls" style="margin: 10px 0;">
+                <button id="play-pause-button" style="padding: 8px 16px; margin-right: 10px;">▶️ Çal</button>
+                <span id="volume-display">Ses: 100%</span>
+            </div>
+        </div>
+        <audio id="audio-player" controls></audio>
+
+        <div class="channel-status-overview">
+            <h3>Tüm Kanalların Durumu</h3>
+            <div id="channel-statuses">
+                <p>Yükleniyor...</p>
+            </div>
+        </div>
+        <hr>
+        <p>
+            <a href="/admin">Admin Paneli</a> |
+            <a href="/dj-login">DJ Girişi</a>
+        </p>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>

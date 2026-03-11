@@ -1,0 +1,19 @@
+WINAMP İÇİN RADYO URL'LERİ
+================================
+
+Ana Kanal:
+http://localhost:3000/stream/general
+
+DJ Kanalı:
+http://localhost:3000/stream/dj
+
+KULLANIM:
+1. Winamp'ı açın
+2. Ctrl+L tuşlarına basın (veya File > Open URL)
+3. Yukarıdaki URL'lerden birini yapıştırın
+4. OK'a basın
+
+NOT: 
+- Sunucu çalışırken bu URL'ler aktif olacak
+- Şarkı çalmıyorsa "Kanal bulunamadı veya şarkı çalmıyor" hatası alırsınız
+- Admin panelinden şarkı ekleyip çalıştırdıktan sonra Winamp'ta dinleyebilirsiniz 

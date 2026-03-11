@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radyo Admin Paneli</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="container" id="login-container">
+        <h1>Admin Girişi</h1>
+        <input type="password" id="admin-password" placeholder="Parola">
+        <button id="login-button">Giriş Yap</button>
+        <p id="login-message" class="message"></p>
+    </div>
+
+    <div class="container" id="admin-panel" style="display: none;">
+        <h1>Radyo Yönetimi (Admin)</h1>
+
+        <div class="admin-layout">
+            <!-- Sol Panel - Yönetim Kontrolleri -->
+            <div class="admin-left-panel">
+                <div class="radio-status">
+                    <h3>Radyo Durumu</h3>
+                    <div class="channel-controls">
+                        <h4>Ana Kanal Kontrolleri</h4>
+                        <p>Şu an çalan: <span id="general-current-song">Yükleniyor...</span></p>
+                        <div class="control-buttons">
+                            <button id="play-pause-general">⏸️ Duraklat</button>
+                            <button id="skip-general-button">⏭️ Şarkıyı Atla</button>
+                        </div>
+                        <div class="progress-section">
+                            <input type="range" id="general-progress" min="0" max="100" value="0" style="width: 100%; margin: 10px 0;">
+                            <div id="general-time-display">00:00 / 00:00</div>
+                        </div>
+                    </div>
+                    <div id="dj-channel-statuses">
+                        <!-- DJ kanalları buraya gelecek -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ Panel - Radyo Dinleme -->
+            <div class="admin-right-panel">
+                <div class="radio-player-container">
+                    <h3>🎧 Radyo Dinleme</h3>
+                    <div class="radio-player">
+                        <div class="current-channel-info">
+                            <h4>Şu an dinlenen: <span id="admin-current-channel">Ana Kanal</span></h4>
+                            <p class="current-song-display">Şarkı: <span id="admin-current-song">Yükleniyor...</span></p>
+                        </div>
+                        
+                        <div class="radio-controls">
+                            <div class="volume-controls">
+                                <label>Şarkı Sesi: <span id="admin-volume-display">100%</span></label>
+                                <input type="range" id="admin-volume-slider" min="0" max="100" value="100">
+                            </div>
+                            
+                            <div class="microphone-controls">
+                                <label>Mikrofon: <span id="mic-status">Kapalı</span></label>
+                                <button id="mic-toggle-btn" class="mic-btn">🎤 Mikrofonu Aç</button>
+                                <div class="mic-volume-control">
+                                    <label>Mikrofon Sesi: <span id="mic-volume-display">50%</span></label>
+                                    <input type="range" id="mic-volume-slider" min="0" max="100" value="50">
+                                </div>
+                                <div class="music-volume-control">
+                                    <label>Konuşma Sırasında Şarkı Sesi: <span id="talk-music-volume-display">30%</span></label>
+                                    <input type="range" id="talk-music-volume-slider" min="0" max="100" value="30">
+                                </div>
+                            </div>
+                            
+                            <div class="channel-selector">
+                                <label>Kanal Seç:</label>
+                                <select id="admin-channel-select">
+                                    <option value="general">Ana Kanal</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="radio-progress">
+                            <div class="progress-bar">
+                                <input type="range" id="admin-progress-bar" min="0" max="100" value="0">
+                            </div>
+                            <div class="time-display">
+                                <span id="admin-current-time">00:00</span> / <span id="admin-total-time">00:00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="radio-status-indicator">
+                            <div id="admin-status-indicator" class="status-indicator">
+                                <span class="status-dot"></span>
+                                <span class="status-text">Bağlantı bekleniyor...</span>
+                            </div>
+                            <button id="admin-start-audio-btn" class="start-audio-btn" style="display: none;">🎵 Ses Başlat</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ses Efektleri Bölümü -->
+        <div class="sound-effects-section">
+            <h3>🎵 Ses Efektleri</h3>
+            <div class="sound-effects-grid">
+                <button class="sound-effect-btn" data-effect="applause">
+                    👏 Alkış
+                </button>
+                <button class="sound-effect-btn" data-effect="drumroll">
+                    🥁 Drum Roll
+                </button>
+                <button class="sound-effect-btn" data-effect="bell">
+                    🔔 Zil
+                </button>
+                <button class="sound-effect-btn" data-effect="whistle">
+                    📢 Düdük
+                </button>
+                <button class="sound-effect-btn" data-effect="airhorn">
+                    🚗 Korna
+                </button>
+            </div>
+            <div class="sound-effects-info">
+                <p>💡 Ses efektleri tüm dinleyicilere gönderilir</p>
+                <p>🎚️ Ses seviyesi: %30 (şarkı ile karışmaz)</p>
+            </div>
+        </div>
+
+        <div class="music-management">
+            <h2>🎵 Müzik Yönetimi</h2>
+            <div class="upload-section">
+                <h3>Müzik Dosyası Yükle</h3>
+                <div class="upload-form">
+                    <input type="file" id="music-file" accept=".mp3,.wav,.ogg,.m4a" multiple>
+                    <select id="upload-target">
+                        <option value="general">Ana Kanal</option>
+                        <option value="dj">DJ Kanalları</option>
+                    </select>
+                    <button id="upload-button">📁 Dosyaları Yükle</button>
+                </div>
+                <p id="upload-message" class="message"></p>
+            </div>
+            
+            <div class="music-library">
+                <h3>📚 Müzik Kütüphanesi</h3>
+                <div class="library-tabs">
+                    <button class="tab-button active" data-tab="general">Ana Kanal</button>
+                    <button class="tab-button" data-tab="dj">DJ Kanalları</button>
+                </div>
+                <div class="library-content">
+                    <div id="general-library" class="library-tab active">
+                        <h4>Ana Kanal Şarkıları</h4>
+                        <ul id="general-songs-list"></ul>
+                    </div>
+                    <div id="dj-library" class="library-tab">
+                        <h4>DJ Kanalları Şarkıları</h4>
+                        <ul id="dj-songs-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dj-management">
+            <h2>DJ Yönetimi</h2>
+            <div class="add-dj">
+                <h3>Yeni DJ Ekle</h3>
+                <input type="text" id="new-dj-username" placeholder="DJ Kullanıcı Adı">
+                <input type="password" id="new-dj-password" placeholder="DJ Parolası">
+                <button id="add-dj-button">DJ Ekle</button>
+                <p id="add-dj-message" class="message"></p>
+            </div>
+            <div class="list-djs">
+                <h3>Mevcut DJ'ler</h3>
+                <ul id="dj-list">
+                    <li>Yükleniyor...</li>
+                </ul>
+            </div>
+            <div class="dj-activity-log">
+                <h3>DJ Aktivite Logları</h3>
+                <ul id="activity-log-list">
+                    <li>Yükleniyor...</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="song-lists">
+            <div class="available-songs">
+                <h3>Mevcut Şarkılar</h3>
+                <div class="search-container">
+                    <input type="text" id="available-songs-search" placeholder="🔍 Şarkı ara..." class="search-input">
+                </div>
+                <ul id="available-songs-list" class="draggable-list">
+                    <li>Yükleniyor...</li>
+                </ul>
+            </div>
+            <div class="current-playlist">
+                <h3>Ana Kanal Çalma Listesi</h3>
+                <div class="search-container">
+                    <input type="text" id="playlist-search" placeholder="🔍 Çalma listesinde ara..." class="search-input">
+                </div>
+                <ul id="current-general-playlist-list" class="draggable-list sortable">
+                    <li>Çalma listesi boş.</li>
+                </ul>
+                <button id="clear-general-playlist-button">Listeyi Temizle</button>
+                <button id="save-general-playlist-button" style="display: none;">Güncelle</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="admin.js"></script>
+    <script>
+        // Giriş işlemi için basit çözüm
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Admin HTML yüklendi - inline script');
+            
+            const loginButton = document.getElementById('login-button');
+            const adminPasswordInput = document.getElementById('admin-password');
+            const loginContainer = document.getElementById('login-container');
+            const adminPanel = document.getElementById('admin-panel');
+            const loginMessage = document.getElementById('login-message');
+            
+            console.log('Elementler bulundu:', {
+                loginButton: loginButton,
+                adminPasswordInput: adminPasswordInput,
+                loginContainer: loginContainer,
+                adminPanel: adminPanel
+            });
+            
+            if (loginButton && adminPasswordInput) {
+                loginButton.onclick = async function() {
+                    console.log('Giriş butonu tıklandı');
+                    const password = adminPasswordInput.value;
+                    console.log('Parola:', password);
+                    
+                    try {
+                        const response = await fetch('/admin-login', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ password })
+                        });
+                        
+                        console.log('Sunucu yanıtı:', response.status);
+                        const data = await response.json();
+                        console.log('Sunucu verisi:', data);
+
+                        if (data.success) {
+                            loginMessage.textContent = data.message;
+                            loginMessage.classList.remove('error');
+                            loginMessage.classList.add('success');
+                            
+                            setTimeout(() => {
+                                loginContainer.style.display = 'none';
+                                adminPanel.style.display = 'block';
+                                console.log('Admin paneli gösterildi');
+                                
+                                // Socket.IO bağlantısını kontrol et ve verileri yükle
+                                if (typeof socket !== 'undefined' && socket) {
+                                    console.log('Socket.IO mevcut, veriler yükleniyor...');
+                                    if (typeof loadAdminPanelData === 'function') {
+                                        loadAdminPanelData();
+                                    } else {
+                                        console.log('loadAdminPanelData fonksiyonu bulunamadı');
+                                    }
+                                } else {
+                                    console.error('Socket.IO bağlantısı bulunamadı!');
+                                }
+                            }, 1000);
+                        } else {
+                            loginMessage.textContent = data.message;
+                            loginMessage.classList.remove('success');
+                            loginMessage.classList.add('error');
+                        }
+                    } catch (error) {
+                        console.error('Giriş hatası:', error);
+                        loginMessage.textContent = 'Bağlantı hatası: ' + error.message;
+                        loginMessage.classList.remove('success');
+                        loginMessage.classList.add('error');
+                    }
+                };
+                
+                // Enter tuşu için
+                adminPasswordInput.onkeypress = function(e) {
+                    if (e.key === 'Enter') {
+                        loginButton.click();
+                    }
+                };
+                
+                console.log('Inline event listener\'lar eklendi');
+            } else {
+                console.error('Gerekli elementler bulunamadı!');
+            }
+        });
+    </script>
+</body>
+</html>

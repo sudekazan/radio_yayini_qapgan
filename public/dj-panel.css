@@ -1,0 +1,448 @@
+/* DJ Paneli Özel Stilleri */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: #fff;
+    min-height: 100vh;
+    color: #222;
+}
+
+#dj-panel-container {
+    max-width: 900px;
+    margin-top: 50px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.dj-controls {
+    background: #f7f7f7;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.dj-progress-section {
+    margin: 15px 0;
+}
+
+.dj-time-display {
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    margin-top: 5px;
+}
+
+.dj-playlist-controls {
+    margin-top: 10px;
+}
+
+.dj-playlist-controls button {
+    margin-right: 10px;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: #2d4a8a;
+    color: white;
+    font-size: 12px;
+}
+
+.dj-playlist-controls button:hover {
+    background: #4a69bd;
+}
+
+.dj-logout-button {
+    background: #f44336 !important;
+    color: white !important;
+    padding: 8px 15px !important;
+    border: none !important;
+    border-radius: 5px !important;
+    text-decoration: none !important;
+    display: inline-block !important;
+    margin-left: 10px !important;
+}
+
+.dj-logout-button:hover {
+    background: #d32f2f !important;
+}
+
+/* Mikrofon Kontrolleri */
+.microphone-controls {
+    margin: 15px 0;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.microphone-controls label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #495057;
+}
+
+.mic-btn {
+    padding: 8px 16px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-bottom: 10px;
+    transition: background-color 0.3s;
+}
+
+.mic-btn.active {
+    background: #28a745;
+}
+
+.mic-btn:hover {
+    opacity: 0.9;
+}
+
+.mic-volume-control {
+    margin-top: 10px;
+}
+
+.mic-volume-control label {
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+
+.mic-volume-control input[type="range"] {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: #e9ecef;
+    outline: none;
+    margin: 5px 0;
+}
+
+.mic-volume-control input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #dc3545;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.music-volume-control {
+    margin-top: 10px;
+}
+
+.music-volume-control label {
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+
+.music-volume-control input[type="range"] {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: #e9ecef;
+    outline: none;
+    margin: 5px 0;
+}
+
+.music-volume-control input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #007bff;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#dj-mic-status {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+#dj-mic-status.active {
+    color: #28a745;
+}
+
+/* Müzik Yönetimi */
+.music-management {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+}
+
+.music-management h2 {
+    margin-top: 0;
+    color: #495057;
+    font-size: 1.5em;
+}
+
+.upload-section {
+    margin-bottom: 20px;
+}
+
+.upload-section h3 {
+    color: #495057;
+    margin-bottom: 10px;
+}
+
+.upload-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.upload-form input[type="file"] {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: white;
+}
+
+.upload-form button {
+    padding: 8px 16px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.upload-form button:hover {
+    background: #218838;
+}
+
+.message {
+    margin-top: 10px;
+    padding: 8px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.message.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.message.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.music-library {
+    margin-top: 20px;
+}
+
+.music-library h3 {
+    color: #495057;
+    margin-bottom: 15px;
+}
+
+.library-content {
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    overflow: hidden;
+}
+
+.library-tab {
+    padding: 20px;
+}
+
+.library-tab h4 {
+    margin-top: 0;
+    color: #495057;
+    margin-bottom: 15px;
+}
+
+.library-tab ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.library-tab li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    border-bottom: 1px solid #f1f3f4;
+    background: #f8f9fa;
+    margin-bottom: 8px;
+    border-radius: 5px;
+}
+
+.library-tab li:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.song-info {
+    flex: 1;
+}
+
+.song-title {
+    font-weight: bold;
+    color: #495057;
+    margin-bottom: 4px;
+}
+
+.song-size {
+    font-size: 12px;
+    color: #6c757d;
+}
+
+.song-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.song-actions .play-btn {
+    padding: 6px 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.song-actions .play-btn:hover {
+    background: #0056b3;
+}
+
+.song-actions .delete-btn {
+    padding: 6px 12px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.song-actions .delete-btn:hover {
+    background: #c82333;
+}
+
+/* Arama ve Sürükle-Bırak Stilleri */
+.search-container {
+    margin-bottom: 15px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 2px solid #e1e8ed;
+    border-radius: 25px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s ease;
+    background: #fff;
+}
+
+.search-input:focus {
+    border-color: #2d4a8a;
+    box-shadow: 0 0 0 3px rgba(45, 74, 138, 0.1);
+}
+
+.search-input::placeholder {
+    color: #999;
+}
+
+/* Sürükle-Bırak Stilleri */
+.draggable-list {
+    min-height: 50px;
+}
+
+.draggable-list li {
+    cursor: grab;
+    user-select: none;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.draggable-list li:active {
+    cursor: grabbing;
+}
+
+.draggable-list li.dragging {
+    opacity: 0.5;
+    transform: rotate(5deg);
+    background: #f0f8ff !important;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.draggable-list li.drag-over {
+    border-top: 3px solid #2d4a8a;
+    margin-top: 5px;
+}
+
+.sortable li {
+    position: relative;
+    padding-left: 30px;
+}
+
+.sortable li::before {
+    content: "⋮⋮";
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    font-size: 12px;
+    cursor: grab;
+}
+
+.sortable li:active::before {
+    cursor: grabbing;
+}
+
+/* Sürükle sırasında görsel geri bildirim */
+.draggable-list li.drag-placeholder {
+    background: #f8f9fa;
+    border: 2px dashed #dee2e6;
+    opacity: 0.7;
+}
+
+/* Arama sonuçları için animasyon */
+.draggable-list li {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive tasarım için */
+@media (max-width: 768px) {
+    .search-input {
+        font-size: 16px; /* Mobilde daha büyük font */
+    }
+    
+    .sortable li::before {
+        font-size: 14px;
+    }
+}
